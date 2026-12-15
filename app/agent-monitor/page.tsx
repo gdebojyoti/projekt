@@ -24,6 +24,15 @@ export const metadata: Metadata = {
   },
 };
 
+// TODO: Pending fixes
+// 1. The download CTA should always be visible, irrespective of the scroll position
+// 2. Consider having a "Download Agent Monitor" primary CTA, and a "Star on Github" secondary CTA
+// 3. Make the session cards interactable. Fix the icons in session cards. Make the glow pulse
+// 4. Make "things happen" on scroll
+// 5. Include the config. Don't rely on people visiting the repo - few will do that
+//    Hopefully the config itself can be streamlined by a plugin (or something else) in the near future
+// 6. Add a Windows 11 taskbar to the splash section
+
 export default function AgentMonitor() {
   return (
     <div className={styles.page} id="top">
