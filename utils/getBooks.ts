@@ -6,7 +6,7 @@ import dcFullList from '@/data/dc-omni-wiki.json'
 import Book from '@/types/book'
 
 function getBooks (): { lastUpdatedOn: number, list: Book[] } {
-  const books: any = {}
+  const books: Record<string, Book> = {}
 
   const allBooks: Book[] = [...initialList.list, ...marvelOmni1, ...marvelOmni2, ...marvelOmni3, ...dcFullList.list]
 
