@@ -1,30 +1,26 @@
-
 import type { NextConfig } from "next";
 
+const agentMonitorHost = [
+  {
+    type: "host" as const,
+    value: "agent-monitor.debojyotighosh.com",
+  },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
   async rewrites() {
     return {
       beforeFiles: [
         {
           source: "/",
-          has: [
-            {
-              type: "host",
-              value: "agent-monitor.debojyotighosh.com",
-            },
-          ],
+          has: agentMonitorHost,
           destination: "/agent-monitor",
         },
         {
-          source: "/:path*",
-          has: [
-            {
-              type: "host",
-              value: "agent-monitor.debojyotighosh.com",
-            },
-          ],
-          destination: "/agent-monitor/:path*",
+          source:
+            "/:path((?!agent-monitor(?:/|$)|api(?:/|$)|_next(?:/|$)|.*\\.[^/]+$).*)+",
+          has: agentMonitorHost,
+          destination: "/agent-monitor/:path+",
         },
       ],
     };
