@@ -13,7 +13,7 @@ const setupSteps = [
   {
     title: "Run Agent Monitor",
     description:
-      "Get the code from GitHub and start it from source. You need Windows 11 and Node 24.",
+      "Get the code from GitHub and start it from source. You need Windows 11 and a recent version of Node.",
   },
   {
     title: "Add the hooks",
