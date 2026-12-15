@@ -32,6 +32,7 @@ export const metadata: Metadata = {
 // 5. Include the config. Don't rely on people visiting the repo - few will do that
 //    Hopefully the config itself can be streamlined by a plugin (or something else) in the near future
 // 6. Add a Windows 11 taskbar to the splash section
+// 7. The text color in the pink section ("Your agents do the work...") in the middle of the page should dynamically change depending on the scroll position
 
 export default function AgentMonitor() {
   return (
