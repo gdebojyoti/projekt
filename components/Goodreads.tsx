@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import getReadableTimestamp from '@/utils/getReadableTimestamp'
 import PublisherTag from '@/types/publisherTag'
@@ -10,29 +10,15 @@ import SearchBar from './SearchBar'
 
 const Goodreads = ({ data, publisherTags }: { data: { lastUpdatedOn: number, list: Book[] }, publisherTags: PublisherTag[] }) => {
   const [selectedTags, setSelectedTags] = useState<string[]>([])
-  const [filteredBooks, setFilteredBooks] = useState(firstTimeData(data.list))
   const [searchText, setSearchText] = useState('')
 
-  // filter books to be displayed
-  useEffect(() => {
-    let filteredBooks = data.list
-
-    // if any filter is selected, show books accordingly
-    if (selectedTags.length) {
-      filteredBooks = data.list.filter(({ publisher }) => (selectedTags.includes(publisher)))
-    }
-
-    // sort books from highest rated to lowest
-    filteredBooks = filteredBooks.sort((a, b) => (b.rating - a.rating))
-
-    // if user has entered search string, show only those books which match it
-    const formattedSearchText = searchText.trim().toLowerCase()
-    if (formattedSearchText) {
-      filteredBooks = filteredBooks.filter(({ title }) => (title.toLowerCase().includes(formattedSearchText)))
-    }
-
-    setFilteredBooks(filteredBooks)
-  }, [data.list, selectedTags, searchText])
+  const formattedSearchText = searchText.trim().toLowerCase()
+  const filteredBooks = data.list
+    .filter(({ publisher, title }) => (
+      (!selectedTags.length || selectedTags.includes(publisher)) &&
+      (!formattedSearchText || title.toLowerCase().includes(formattedSearchText))
+    ))
+    .sort((a, b) => b.rating - a.rating)
 
   const onToggleTag = (key: string) => {
     const newTags: string[] = [...selectedTags]
@@ -67,10 +53,6 @@ const FilterBar = ({ isAnySelected, tags, toggleTag }: { isAnySelected: boolean,
       ))}
     </div>
   )
-}
-
-function firstTimeData (data: Book[]) {
-  return data.sort((a, b) => (b.rating - a.rating))
 }
 
 export default Goodreads
