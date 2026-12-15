@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   title: "Agent Monitor — Answer your agent without leaving what you're doing",
   description:
     "A small Windows 11 overlay that lets you see and answer Claude Code prompts without leaving what you're doing.",
+  alternates: {
+    canonical: "https://agent-monitor.debojyotighosh.com/",
+  },
+  openGraph: {
+    url: "https://agent-monitor.debojyotighosh.com/",
+  },
 };
 
 const setupSteps = [
